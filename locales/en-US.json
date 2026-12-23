@@ -1,0 +1,15 @@
+{
+  "plugin.name": "Factorio Mod Kit",
+  "plugin.description": "Package, debug, and generate LuaLS API definitions for Factorio mods.",
+  "setting.factorioPath.title": "Factorio Path",
+  "setting.factorioPath.description": "Game binary path for Factorio 2.1+ DAP debugging.",
+  "cmd.installNode.title": "Factorio: Install Node.js LTS",
+  "cmd.installFmtk.title": "Factorio: Install FMTK (factoriomod-debug)",
+  "cmd.package.title": "Factorio: Package Mod",
+  "cmd.datestamp.title": "Factorio: Datestamp Changelog",
+  "cmd.docs.title": "Factorio: Generate LuaLS API Docs",
+  "cmd.findFactorio.title": "Factorio: Find Game Path (Copy to Clipboard)",
+  "btn.package.title": "Package",
+  "btn.datestamp.title": "Datestamp",
+  "btn.docs.title": "API Docs"
+}

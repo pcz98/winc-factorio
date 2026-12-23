@@ -1,0 +1,143 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "pcz.factorio",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "1.0.0",
+  "winc": ">=0.3.1030",
+  "license": "MIT",
+  "permissions": ["process"],
+  "requires": [
+    {
+      "program": "node",
+      "message": "Node.js (v18+) is required to run FMTK and Factorio helper scripts.",
+      "url": "https://nodejs.org",
+      "install": "install-node"
+    },
+    {
+      "program": "fmtk",
+      "message": "Factorio Modding Tool Kit (fmtk) is required.",
+      "install": "install-fmtk"
+    }
+  ],
+  "contributes": {
+    "settings": [
+      {
+        "key": "factorioPath",
+        "type": "file",
+        "title": "%setting.factorioPath.title%",
+        "description": "%setting.factorioPath.description%",
+        "default": "C:/Program Files (x86)/Steam/steamapps/common/Factorio/bin/x64/factorio.exe"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "factorio",
+        "language": "lua",
+        "command": "${setting:factorioPath}",
+        "args": ["--dap"],
+        "env": {
+          "SteamAppId": "427520"
+        }
+      }
+    ],
+    "commands": [
+      {
+        "id": "install-node",
+        "title": "%cmd.installNode.title%",
+        "command": "cmd",
+        "args": [
+          "/c",
+          "where node >nul 2>nul && (echo Node.js is already installed: && node -v) || winget install -e --id OpenJS.NodeJS.LTS"
+        ],
+        "platforms": ["windows"],
+        "in": "terminal"
+      },
+      {
+        "id": "install-node",
+        "title": "%cmd.installNode.title%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "if command -v node >/dev/null 2>&1; then echo \"Node.js is already installed: $(node -v)\"; else brew install node; fi"
+        ],
+        "platforms": ["macos"],
+        "in": "terminal"
+      },
+      {
+        "id": "install-node",
+        "title": "%cmd.installNode.title%",
+        "command": "sh",
+        "args": [
+          "-c",
+          "if command -v node >/dev/null 2>&1; then echo \"Node.js is already installed: $(node -v)\"; elif command -v apt-get >/dev/null 2>&1; then sudo apt-get update && sudo apt-get install -y nodejs npm; elif command -v dnf >/dev/null 2>&1; then sudo dnf install -y nodejs npm; elif command -v pacman >/dev/null 2>&1; then sudo pacman -Sy --noconfirm nodejs npm; else echo 'Please install Node.js v18+ from https://nodejs.org'; fi"
+        ],
+        "platforms": ["linux"],
+        "in": "terminal"
+      },
+      {
+        "id": "install-fmtk",
+        "title": "%cmd.installFmtk.title%",
+        "command": "node",
+        "args": ["${plugin:dir}/scripts/install-fmtk.mjs"],
+        "in": "terminal",
+        "requires": [
+          { "program": "node" }
+        ]
+      },
+      {
+        "id": "package",
+        "title": "%cmd.package.title%",
+        "command": "node",
+        "args": ["${plugin:dir}/scripts/fmtk-run.mjs", "package"],
+        "in": "terminal",
+        "requires": [{ "program": "node" }, { "program": "fmtk" }],
+        "when": { "projectFiles": ["info.json"] }
+      },
+      {
+        "id": "datestamp",
+        "title": "%cmd.datestamp.title%",
+        "command": "node",
+        "args": ["${plugin:dir}/scripts/fmtk-run.mjs", "datestamp"],
+        "in": "terminal",
+        "requires": [{ "program": "node" }, { "program": "fmtk" }],
+        "when": { "projectFiles": ["info.json", "changelog.txt"] }
+      },
+      {
+        "id": "docs",
+        "title": "%cmd.docs.title%",
+        "command": "node",
+        "args": [
+          "${plugin:dir}/scripts/gen-docs.mjs",
+          "${setting:factorioPath}"
+        ],
+        "in": "terminal",
+        "requires": [{ "program": "node" }, { "program": "fmtk" }],
+        "when": { "projectFiles": ["info.json"] }
+      },
+      {
+        "id": "find-factorio",
+        "title": "%cmd.findFactorio.title%",
+        "command": "node",
+        "args": ["${plugin:dir}/scripts/find-factorio.mjs"],
+        "in": "terminal",
+        "requires": [{ "program": "node" }]
+      }
+    ],
+    "buttons": [
+      {
+        "command": "package",
+        "where": "toolbar",
+        "title": "%btn.package.title%"
+      },
+      {
+        "command": "datestamp",
+        "where": "toolbar",
+        "title": "%btn.datestamp.title%"
+      },
+      { "command": "docs", "where": "toolbar", "title": "%btn.docs.title%" }
+    ]
+  }
+}
