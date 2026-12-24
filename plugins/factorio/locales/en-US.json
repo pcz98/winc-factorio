@@ -2,7 +2,7 @@
   "plugin.name": "Factorio Mod Kit",
   "plugin.description": "Package, debug, and generate LuaLS API definitions for Factorio mods.",
   "setting.factorioPath.title": "Factorio Path",
-  "setting.factorioPath.description": "Game binary path for Factorio 2.1+ DAP debugging.",
+  "setting.factorioPath.description": "Game binary path for Factorio 2.1+ DAP debugging, running the global command “Factorio: Find Game Path” can retrieve the program path.",
   "cmd.installNode.title": "Factorio: Install Node.js LTS",
   "cmd.installFmtk.title": "Factorio: Install FMTK (factoriomod-debug)",
   "cmd.package.title": "Factorio: Package Mod",

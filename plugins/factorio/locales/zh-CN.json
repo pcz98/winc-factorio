@@ -1,15 +1,15 @@
 {
-  "plugin.name": "异星工厂 Mod 开发套件",
+  "plugin.name": "异星工厂Mod开发套件",
   "plugin.description": "提供 Factorio Mod 一键打包、更新日志日期、离线 API 类型生成与 2.1+ 原生断点调试。",
   "setting.factorioPath.title": "Factorio 路径",
-  "setting.factorioPath.description": "游戏主程序路径（用于 2.1+ 原生 DAP 断点调试）。",
+  "setting.factorioPath.description": "游戏主程序路径（用于 2.1+ 原生 DAP 断点调试），全局命令运行“Factorio：查找游戏路径”可以获取程序路径。",
   "cmd.installNode.title": "Factorio: 安装 Node.js LTS",
   "cmd.installFmtk.title": "Factorio: 安装 FMTK 工具链",
-  "cmd.package.title": "Factorio: 打包 Mod",
+  "cmd.package.title": "Factorio: 打包Mod",
   "cmd.datestamp.title": "Factorio: 更新日志时间戳",
   "cmd.docs.title": "Factorio: 生成 Lua API 类型库",
   "cmd.findFactorio.title": "Factorio: 查找游戏路径（自动复制）",
-  "btn.package.title": "打包 Mod",
+  "btn.package.title": "打包Mod",
   "btn.datestamp.title": "更新日期",
   "btn.docs.title": "生成API库"
 }
