@@ -14,11 +14,6 @@
       "program": "node",
       "message": "Node.js (v22.7+) is required to run FMTK and Factorio helper scripts.",
       "url": "https://nodejs.org"
-    },
-    {
-      "program": "fmtk",
-      "message": "Factorio Modding Tool Kit (fmtk) is required.",
-      "install": "install-fmtk"
     }
   ],
   "contributes": {
@@ -63,19 +58,29 @@
         "command": "node",
         "args": ["${plugin:dir}/scripts/commands/run-fmtk.mjs", "package"],
         "in": "terminal",
-        "when": { "projectFiles": ["info.json"] }
+        "when": { "projectFiles": ["info.json"] },
+        "requires": [
+          {
+            "program": "fmtk",
+            "message": "Factorio Modding Tool Kit (fmtk) is required.",
+            "install": "install-fmtk"
+          }
+        ]
       },
       {
         "id": "datestamp",
         "title": "%cmd.datestamp.title%",
         "command": "node",
-        "args": [
-          "${plugin:dir}/scripts/commands/run-fmtk.mjs",
-          "datestamp",
-          
-        ],
+        "args": ["${plugin:dir}/scripts/commands/run-fmtk.mjs", "datestamp"],
         "in": "terminal",
-        "when": { "projectFiles": ["info.json", "changelog.txt"] }
+        "when": { "projectFiles": ["info.json", "changelog.txt"] },
+        "requires": [
+          {
+            "program": "fmtk",
+            "message": "Factorio Modding Tool Kit (fmtk) is required.",
+            "install": "install-fmtk"
+          }
+        ]
       },
       {
         "id": "docs",
@@ -86,7 +91,14 @@
           "${setting:factorioPath}"
         ],
         "in": "terminal",
-        "when": { "projectFiles": ["info.json"] }
+        "when": { "projectFiles": ["info.json"] },
+        "requires": [
+          {
+            "program": "fmtk",
+            "message": "Factorio Modding Tool Kit (fmtk) is required.",
+            "install": "install-fmtk"
+          }
+        ]
       }
     ],
     "buttons": [
