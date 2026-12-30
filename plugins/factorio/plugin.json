@@ -47,27 +47,34 @@
         "id": "install-fmtk",
         "title": "%cmd.installFmtk.title%",
         "command": "node",
-        "args": ["${plugin:dir}/scripts/install-fmtk.mjs"],
-        "in": "terminal",
-        "requires": [{ "program": "node" }],
-        "when": { "projectFiles": ["info.json"] }
+        "args": ["${plugin:dir}/scripts/commands/install-fmtk.mjs"],
+        "in": "terminal"
+      },
+      {
+        "id": "find-factorio",
+        "title": "%cmd.findFactorio.title%",
+        "command": "node",
+        "args": ["${plugin:dir}/scripts/commands/find-factorio.mjs"],
+        "in": "terminal"
       },
       {
         "id": "package",
         "title": "%cmd.package.title%",
         "command": "node",
-        "args": ["${plugin:dir}/scripts/fmtk-run.mjs", "package"],
+        "args": ["${plugin:dir}/scripts/commands/run-fmtk.mjs", "package"],
         "in": "terminal",
-        "requires": [{ "program": "node" }, { "program": "fmtk" }],
         "when": { "projectFiles": ["info.json"] }
       },
       {
         "id": "datestamp",
         "title": "%cmd.datestamp.title%",
         "command": "node",
-        "args": ["${plugin:dir}/scripts/fmtk-run.mjs", "datestamp"],
+        "args": [
+          "${plugin:dir}/scripts/commands/run-fmtk.mjs",
+          "datestamp",
+          
+        ],
         "in": "terminal",
-        "requires": [{ "program": "node" }, { "program": "fmtk" }],
         "when": { "projectFiles": ["info.json", "changelog.txt"] }
       },
       {
@@ -75,20 +82,10 @@
         "title": "%cmd.docs.title%",
         "command": "node",
         "args": [
-          "${plugin:dir}/scripts/gen-docs.mjs",
+          "${plugin:dir}/scripts/commands/gen-docs.mjs",
           "${setting:factorioPath}"
         ],
         "in": "terminal",
-        "requires": [{ "program": "node" }, { "program": "fmtk" }],
-        "when": { "projectFiles": ["info.json"] }
-      },
-      {
-        "id": "find-factorio",
-        "title": "%cmd.findFactorio.title%",
-        "command": "node",
-        "args": ["${plugin:dir}/scripts/find-factorio.mjs"],
-        "in": "terminal",
-        "requires": [{ "program": "node" }],
         "when": { "projectFiles": ["info.json"] }
       }
     ],

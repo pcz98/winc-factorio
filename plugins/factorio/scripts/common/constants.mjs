@@ -1,5 +1,5 @@
-import os from "os";
-import path from "path";
+import os from "node:os";
+import path from "node:path";
 
 /**
  * Minimum required Node.js version for FMTK 2.1+.
@@ -23,7 +23,23 @@ export const STEAM_APP_ID = "427520";
  * Official JSON Schema URL for Lua Language Server (.luarc.json).
  * Lua 语言服务器（LuaLS）配置文件的官方 JSON Schema 地址。
  */
-export const LUALS_SCHEMA_URL = "https://githubusercontent.com";
+export const LUALS_SCHEMA_URL = "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json";
+
+/**
+ * LuaLS configuration filenames.
+ * LuaLS 配置文件名。
+ */
+export const LUARC_CANDIDATES = [".luarc.json", ".luarc.jsonc"];
+
+/**
+ * Supported LuaLS library configuration key paths ordered by detection priority.
+ * 按检测优先级排列的 LuaLS 库路径配置键名列表（兼容扁平写法与标准嵌套写法）。
+ */
+export const LUARC_LIBRARY_KEY_PATHS = [
+  ["workspace.library"],
+  ["Lua.workspace.library"],
+  ["workspace", "library"],
+];
 
 /**
  * Standard Factorio changelog formatting constants (strictly parsed by game engine).
@@ -63,11 +79,10 @@ export const PATHS = {
   ],
 
   // Global shared cache directory for generated LuaLS addon / 全局共享的 LuaLS 类型库缓存目录
-  lualsAddonDir:
-    process.platform === "win32"
-      ? path.join(
-          process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local"),
-          "factorio-luals-addon",
-        )
-      : path.join(os.homedir(), ".local", "share", "factorio-luals-addon"),
+  lualsAddonDir: process.platform === "win32"
+    ? path.join(
+      process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local"),
+      "factorio-luals-addon",
+    )
+    : path.join(os.homedir(), ".local", "share", "factorio-luals-addon"),
 };
