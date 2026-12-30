@@ -1,5 +1,7 @@
 # Factorio 模组开发工具（Winc 插件）
 
+[English](./README.md) | **简体中文**
+
 基于 [Factorio Modding Tool Kit (FMTK)](https://github.com/justarandomgeek/vscode-factoriomod-debug) 的《异星工厂》（Factorio）模组开发扩展。
 
 ## 核心功能

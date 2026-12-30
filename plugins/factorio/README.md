@@ -1,5 +1,7 @@
 # Factorio Modding for Winc
 
+**English** | [简体中文](./README.zh-CN.md)
+
 Factorio mod development support for **Winc**, powered by [Factorio Modding Tool Kit (FMTK)](https://github.com/justarandomgeek/vscode-factoriomod-debug).
 
 ## Features

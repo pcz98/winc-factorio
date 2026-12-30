@@ -1,5 +1,7 @@
 # Factorio Mod Kit for Winc
 
+**English** | [简体中文](./plugins/factorio/README.zh-CN.md)
+
 A declarative Winc plugin providing complete tooling for **Factorio (2.0 & 2.1+)** mod development, including native DAP breakpoint debugging, one-click packaging, changelog datestamping, and fast offline LuaLS API library generation.
 
 ## Features
