@@ -25,6 +25,7 @@
 4. **生成 API 类型库**：点击顶部工具栏的 **`生成 API 库`**：
    - 若项目尚无 `.luarc.json` / `.luarc.jsonc`，将自动新建 `.luarc.json`；
    - 若已存在配置文件，在终端中输入 `Y` 确认后无损合并 `workspace.library`（修改前自动留存 `.bak` 备份；若未开启 Winc 终端模块或原文件存在语法错误，脚本不会修改原文件，仅输出需手动添加的路径）。
+     （_若代码提示未立即生效，重启 LuaLS 即可_）
 
 ## 断点调试
 
@@ -38,9 +39,7 @@
       "type": "factorio",
       "request": "launch",
       // 可选的 Factorio 调试启动参数
-      "factorioArgs": [
-        "--mod-directory", "你的模组目录"
-      ]
+      "factorioArgs": ["--mod-directory", "你的模组目录"]
     }
   ]
 }

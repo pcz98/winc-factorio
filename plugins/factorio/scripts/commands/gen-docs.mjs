@@ -46,7 +46,7 @@ const STATE_HANDLERS = {
     if (err) {
       return printManualHint(`Failed to create .luarc.json (${err.message}).`, libPath);
     }
-    log.success(`Created .luarc.json with workspace.library -> ${savedPath}`);
+    log.success(`Created .luarc.json with workspace.library -> ${savedPath} (restart LuaLS if IntelliSense does not appear).`);
   },
 
   INVALID_SYNTAX: ({ targetFile, libPath }) =>
@@ -73,7 +73,7 @@ const STATE_HANDLERS = {
     if (err) {
       return printManualHint(`Failed to update ${targetFile} (${err.message}).`, libPath);
     }
-    log.success(`Updated workspace.library in -> ${savedPath}`);
+    log.success(`Updated workspace.library in -> ${savedPath} (restart LuaLS if IntelliSense does not appear).`);
   },
 };
 

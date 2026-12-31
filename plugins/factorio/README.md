@@ -26,6 +26,7 @@ Factorio mod development support for **Winc**, powered by [Factorio Modding Tool
 4. **Generate LuaLS API Docs**: Click **`Generate API Docs`** on the toolbar:
    - If `.luarc.json` / `.luarc.jsonc` does not exist, `.luarc.json` is created automatically.
    - If an existing config is found, confirm `[Y/n]` in the terminal to merge `workspace.library` (a `.bak` backup is saved automatically; if Winc's terminal module is disabled or the file has syntax errors, the file is left untouched and the manual path is printed).
+     (_restart LuaLS if IntelliSense does not appear immediately_)
 
 ## Debugging
 
@@ -39,16 +40,13 @@ Factorio mod development support for **Winc**, powered by [Factorio Modding Tool
       "type": "factorio",
       "request": "launch",
       // Optional Factorio debug parameters
-      "factorioArgs": [
-        "--mod-directory", "Your mod directory"
-      ]
+      "factorioArgs": ["--mod-directory", "Your mod directory"]
     }
   ]
 }
 ```
 
 2. Set breakpoints in your `.lua` files and press **`Debug`** to launch Factorio with the DAP debugger attached.
-
 
 ## Security Note
 

@@ -24,7 +24,8 @@ A declarative Winc plugin providing complete tooling for **Factorio (2.0 & 2.1+)
 1. Run **`Factorio: Find Game Path (Copy to Clipboard)`** from the Command Palette (`Ctrl+Shift+A`) to locate your local Factorio binary.
 2. Open **Settings → Plugins → Factorio Mod Kit** and paste the path into **Factorio Path** (`pcz.factorio.factorioPath`).
 3. Open any Factorio mod folder containing `info.json` and click **API Docs** on the toolbar to enable full Lua autocomplete and type checking.
-4. Add a debug configuration in `.winc/run.json`:
+    (_restart LuaLS if IntelliSense does not appear immediately_)
+5. Add a debug configuration in `.winc/run.json`:
 
 ```json
 {
